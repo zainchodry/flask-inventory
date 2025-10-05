@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 600px; margin: auto;">
+        <h2 class="text-center text-primary fw-bold mb-4">➕ Add New Product</h2>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.name.label(class="form-label fw-semibold") }}
+                {{ form.name(class="form-control form-control-lg", placeholder="Enter product name") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.quantity.label(class="form-label fw-semibold") }}
+                {{ form.quantity(class="form-control form-control-lg", placeholder="Enter quantity") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.price.label(class="form-label fw-semibold") }}
+                {{ form.price(class="form-control form-control-lg", placeholder="Enter price") }}
+            </div>
+
+            <div class="d-grid mt-4">
+                {{ form.submit(class="btn btn-success btn-lg rounded-pill shadow") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    body {
+        background: #f4f7fc;
+    }
+    .card {
+        background: white;
+    }
+    .form-label {
+        font-size: 1rem;
+        color: #333;
+    }
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease-in-out;
+    }
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 8px rgba(13, 110, 253, 0.3);
+    }
+    .btn-success {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+    }
+    .btn-success:hover {
+        background: linear-gradient(45deg, #218838, #17a589);
+    }
+</style>
+{% endblock %}

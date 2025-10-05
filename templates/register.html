@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h2 class="text-center text-info fw-bold mb-4">📝 Create an Account</h2>
+                <form action="" method="post">
+                    {{ form.hidden_tag() }}
+
+                    <div class="form-group mb-3">
+                        {{ form.username.label(class="form-label fw-semibold") }}
+                        {{ form.username(class="form-control form-control-lg", placeholder="Enter username") }}
+                    </div>
+
+                    <div class="form-group mb-3">
+                        {{ form.email.label(class="form-label fw-semibold") }}
+                        {{ form.email(class="form-control form-control-lg", placeholder="Enter email address") }}
+                    </div>
+
+                    <div class="form-group mb-3">
+                        {{ form.password.label(class="form-label fw-semibold") }}
+                        {{ form.password(class="form-control form-control-lg", placeholder="Enter password") }}
+                    </div>
+
+                    <div class="form-group mb-3">
+                        {{ form.confirm_password.label(class="form-label fw-semibold") }}
+                        {{ form.confirm_password(class="form-control form-control-lg", placeholder="Confirm password") }}
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-info btn-lg rounded-pill shadow">Register</button>
+                    </div>
+
+                    <p class="text-center mt-3">
+                        Already Have An Account?  
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-warning btn-sm rounded-pill">Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>  
+{% endblock %}
+
+{% block styles %}
+<style>
+    body {
+        background: #f4f7fc;
+    }
+    .card {
+        background: white;
+    }
+    .form-label {
+        font-size: 1rem;
+        color: #333;
+    }
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease-in-out;
+    }
+    .form-control:focus {
+        border-color: #0dcaf0;
+        box-shadow: 0 0 8px rgba(13, 202, 240, 0.3);
+    }
+    .btn-info {
+        background: linear-gradient(45deg, #0dcaf0, #0d6efd);
+        border: none;
+        color: white;
+        font-weight: 600;
+    }
+    .btn-info:hover {
+        background: linear-gradient(45deg, #0b9ed8, #0a58ca);
+    }
+    .btn-outline-warning {
+        border-radius: 20px;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}

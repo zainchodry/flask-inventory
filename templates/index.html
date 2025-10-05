@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4 text-center fw-bold text-primary">📦 All Products</h2>
+
+<div class="table-responsive shadow-lg rounded">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr class="{% if product.low_stock() %}table-danger{% else %}table-light{% endif %}">
+                <td><strong>{{ product.id }}</strong></td>
+                <td class="fw-semibold">{{ product.name }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>${{ product.price }}</td>
+                <td>
+                    {% if product.low_stock() %}
+                        <span class="badge bg-danger px-3 py-2">Low Stock</span>
+                    {% else %}
+                        <span class="badge bg-success px-3 py-2">Available</span>
+                    {% endif %}
+                </td>
+                <td class="text-center">
+                    <a href="{{ url_for('main.stock', id=product.id) }}" class="btn btn-sm btn-warning me-1">Stock</a>
+                    <a href="{{ url_for('main.edit_product', id=product.id) }}" class="btn btn-sm btn-info me-1">Edit</a>
+                    <a href="{{ url_for('main.delete_product', id=product.id) }}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block styles %}
+<style>
+    body {
+        background: #f4f7fc;
+    }
+    h2 {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        letter-spacing: 1px;
+    }
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .table thead {
+        background: linear-gradient(45deg, #212529, #495057);
+        color: white;
+    }
+    .table-hover tbody tr:hover {
+        background-color: #e9ecef !important;
+        transition: background 0.3s ease-in-out;
+    }
+    .btn {
+        border-radius: 20px;
+        font-weight: 500;
+    }
+    .btn-warning {
+        background-color: #ffc107;
+        border: none;
+        color: black;
+    }
+    .btn-info {
+        background-color: #0dcaf0;
+        border: none;
+        color: white;
+    }
+    .btn-danger {
+        background-color: #dc3545;
+        border: none;
+    }
+</style>
+{% endblock %}
